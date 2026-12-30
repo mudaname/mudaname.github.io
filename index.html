@@ -110,3 +110,115 @@
       font-size: 1rem;
     }
     .work-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #555;
+    }
+
+    /* お題ガチャ（遊び心） */
+    .gacha-box {
+      background: #fff;
+      border: 2px solid #2c2c2c;
+      padding: 16px;
+      margin-top: 32px;
+      text-align: center;
+      border-radius: 8px;
+    }
+    button {
+      background: #2c2c2c;
+      color: #fff;
+      border: none;
+      padding: 8px 18px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      border-radius: 4px;
+    }
+
+    /* ログ */
+    .log-item {
+      border-bottom: 1px dotted #ccc;
+      padding: 10px 0;
+      font-size: 0.9rem;
+    }
+    .log-date {
+      font-size: 0.8rem;
+      color: #666;
+      margin-right: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. トップで絵が次々流れる帯（途切れずループさせるため同じセットを2回並べています） -->
+  <div class="marquee-wrapper">
+    <div class="marquee-track">
+      <!-- 1セット目（ファイル名を自分の絵の名前に変更） -->
+      <img src="art01.jpg" alt="イラスト1">
+      <img src="art02.jpg" alt="イラスト2">
+      <img src="art03.jpg" alt="イラスト3">
+      <!-- 2セット目（1セット目と同じものを並べる） -->
+      <img src="art01.jpg" alt="イラスト1">
+      <img src="art02.jpg" alt="イラスト2">
+      <img src="art03.jpg" alt="イラスト3">
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- 2. アイコンと自己紹介 -->
+    <section class="profile">
+      <img src="icon.jpg" alt="アイコン" class="profile-icon">
+      <div class="profile-text">
+        <h1>mudaname</h1>
+        <p>絵と物語の個人サイト。一次創作・二次創作・日々のメモをここに置いていきます。</p>
+        <div class="status">最近：生きてます。サイトいじってます。</div>
+      </div>
+    </section>
+
+    <!-- 3. 実績・つくったもの -->
+    <section>
+      <h2>Works / 実績</h2>
+      <div class="works-grid">
+        <div class="work-card">
+          <h3>背景画集（仮）</h3>
+          <p>進級制作でまとめた背景イラスト集。光や空気感を意識して描きました。</p>
+        </div>
+        <div class="work-card">
+          <h3>個人制作ゲーム（仮）</h3>
+          <p>2D横スクロールの卒業制作。世界観・アート・シナリオを担当。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 遊び心：お題ガチャ -->
+    <section class="gacha-box">
+      <p id="gacha-result">ボタンを押すと今日のお題が出ます</p>
+      <button onclick="drawGacha()">お題ガチャを回す</button>
+    </section>
+
+    <!-- ログ（生存報告・制作メモ） -->
+    <section>
+      <h2>Log</h2>
+      <div class="log-item">
+        <span class="log-date">2026/12/30</span>
+        <span>トップに絵が流れるようにして、自己紹介と実績の枠を作った。</span>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const themes = [
+      "雨上がりの自販機と二人",
+      "夜明け前のコンビニの駐車場",
+      "誰かの忘れ物",
+      "静かな部屋でコーヒーを冷ます時間"
+    ];
+    function drawGacha() {
+      const picked = themes[Math.floor(Math.random() * themes.length)];
+      document.getElementById("gacha-result").textContent = "今日のお題：「" + picked + "」";
+    }
+  </script>
+
+</body>
+</html>
