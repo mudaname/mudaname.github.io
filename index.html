@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>アトリエ（仮）</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 16px;
+      background-color: #f6f4ef;
+      color: #2c2c2c;
+      line-height: 1.7;
+    }
+    header { margin-bottom: 32px; border-bottom: 2px solid #2c2c2c; padding-bottom: 12px; }
+    .status { font-size: 0.9rem; background: #fff; padding: 8px 12px; border: 1px dashed #999; display: inline-block; }
+    
+    /* お題ガチャ（遊び心） */
+    .gacha-box { background: #fff; border: 2px solid #2c2c2c; padding: 16px; margin: 24px 0; text-align: center; }
+    button { background: #2c2c2c; color: #fff; border: none; padding: 8px 16px; cursor: pointer; font-size: 0.9rem; }
+    
+    /* ギャラリー */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin-bottom: 40px; }
+    .gallery img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border: 1px solid #ddd; background: #fff; }
+    
+    /* ログ（ブログ風） */
+    .log-item { border-bottom: 1px dotted #ccc; padding: 12px 0; }
+    .log-date { font-size: 0.8rem; color: #666; margin-right: 8px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>アトリエ（仮）</h1>
+    <p class="status">最近：生きてます。ゲーム遊んでます。</p>
+  </header>
+
+  <section class="gacha-box">
+    <p id="gacha-result">ボタンを押すと今日のお題が出ます</p>
+    <button onclick="drawGacha()">お題ガチャを回す</button>
+  </section>
+
+  <section>
+    <h2>Gallery（一次・二次ごちゃ混ぜ）</h2>
+    <div class="gallery">
+      <!-- 画像を追加したらこの1行をコピペしてファイル名を変えるだけ -->
+      <img src="images/art01.jpg" alt="イラスト1">
+      <img src="images/art02.jpg" alt="イラスト2">
+    </div>
+  </section>
+
+  <section>
+    <h2>Log（制作メモ・雑記）</h2>
+    <div class="log-item">
+      <span class="log-date">2026/12/30</span>
+      <span>とりあえずサイトだけ立てた。ここに思考やラフを放り込んでいく。</span>
+    </div>
+  </section>
+
+  <script>
+    const themes = [
+      "雨上がりの自販機と二人",
+      "夜明け前のコンビニの駐車場",
+      "誰かの忘れ物",
+      "静かな部屋でコーヒーを冷ます時間"
+    ];
+    function drawGacha() {
+      const picked = themes[Math.floor(Math.random() * themes.length)];
+      document.getElementById("gacha-result").textContent = "今日のお題：「" + picked + "」";
+    }
+  </script>
+
+</body>
+</html>
