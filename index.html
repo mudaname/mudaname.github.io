@@ -3,74 +3,110 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>アトリエ（仮）</title>
+  <title>mudaname</title>
   <style>
+    * { box-sizing: border-box; }
     body {
-      font-family: sans-serif;
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 24px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
       background-color: #f6f4ef;
       color: #2c2c2c;
       line-height: 1.7;
     }
-    header { margin-bottom: 32px; border-bottom: 2px solid #2c2c2c; padding-bottom: 12px; }
-    .status { font-size: 0.9rem; background: #fff; padding: 8px 12px; border: 1px dashed #999; display: inline-block; }
-    
-    /* お題ガチャ（遊び心） */
-    .gacha-box { background: #fff; border: 2px solid #2c2c2c; padding: 16px; margin: 24px 0; text-align: center; }
-    button { background: #2c2c2c; color: #fff; border: none; padding: 8px 16px; cursor: pointer; font-size: 0.9rem; }
-    
-    /* ギャラリー */
-    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin-bottom: 40px; }
-    .gallery img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border: 1px solid #ddd; background: #fff; }
-    
-    /* ログ（ブログ風） */
-    .log-item { border-bottom: 1px dotted #ccc; padding: 12px 0; }
-    .log-date { font-size: 0.8rem; color: #666; margin-right: 8px; }
-  </style>
-</head>
-<body>
 
-  <header>
-    <h1>アトリエ（仮）</h1>
-    <p class="status">最近：生きてます。ゲーム遊んでます。</p>
-  </header>
-
-  <section class="gacha-box">
-    <p id="gacha-result">ボタンを押すと今日のお題が出ます</p>
-    <button onclick="drawGacha()">お題ガチャを回す</button>
-  </section>
-
-  <section>
-    <h2>Gallery（一次・二次ごちゃ混ぜ）</h2>
-    <div class="gallery">
-      <!-- 画像を追加したらこの1行をコピペしてファイル名を変えるだけ -->
-      <img src="images/art01.jpg" alt="イラスト1">
-      <img src="images/art02.jpg" alt="イラスト2">
-    </div>
-  </section>
-
-  <section>
-    <h2>Log（制作メモ・雑記）</h2>
-    <div class="log-item">
-      <span class="log-date">2026/12/30</span>
-      <span>とりあえずサイトだけ立てた。ここに思考やラフを放り込んでいく。</span>
-    </div>
-  </section>
-
-  <script>
-    const themes = [
-      "雨上がりの自販機と二人",
-      "夜明け前のコンビニの駐車場",
-      "誰かの忘れ物",
-      "静かな部屋でコーヒーを冷ます時間"
-    ];
-    function drawGacha() {
-      const picked = themes[Math.floor(Math.random() * themes.length)];
-      document.getElementById("gacha-result").textContent = "今日のお題：「" + picked + "」";
+    /* 1. トップで絵が横に次々流れるエリア */
+    .marquee-wrapper {
+      width: 100%;
+      overflow: hidden;
+      background: #2c2c2c;
+      padding: 16px 0;
+      margin-bottom: 40px;
     }
-  </script>
+    .marquee-track {
+      display: flex;
+      gap: 12px;
+      width: max-content;
+      animation: scroll-left 25s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused; /* マウスを乗せたりタップすると一時停止 */
+    }
+    .marquee-track img {
+      height: 220px;
+      width: auto;
+      border-radius: 6px;
+      object-fit: cover;
+      background: #444;
+    }
+    @keyframes scroll-left {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
 
-</body>
-</html>
+    /* メインの中身（中央寄せ） */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 16px 64px;
+    }
+
+    /* 2. アイコン＋自己紹介 */
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+    .profile-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #2c2c2c;
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .profile-text h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+    }
+    .profile-text p {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+    .status {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.85rem;
+      background: #fff;
+      padding: 4px 10px;
+      border: 1px dashed #999;
+    }
+
+    /* 見出し */
+    h2 {
+      font-size: 1.2rem;
+      border-bottom: 2px solid #2c2c2c;
+      padding-bottom: 4px;
+      margin: 40px 0 16px;
+    }
+
+    /* 3. 実績・制作物カード */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .work-card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .work-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+    .work-card p {
